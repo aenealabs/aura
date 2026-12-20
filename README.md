@@ -7,7 +7,7 @@
 [![Tests](https://img.shields.io/badge/Tests-27%2C161-brightgreen.svg)](tests/)
 [![Lines of Code](https://img.shields.io/badge/Lines_of_Code-411%2C771-informational.svg)](docs/PROJECT_STATUS.md)
 
-Project Aura is building end-to-end security remediation for regulated industries: detect vulnerabilities, generate patches with a multi-agent AI system, validate them in isolated sandboxes, and queue them for human approval.
+Project Aura is about building end-to-end security remediation for regulated industries: detect vulnerabilities, generate patches with a multi-agent AI system, validate them in isolated sandboxes, and queue them for human approval.
 
 > **Current status (October 2026).** The agent loop runs today: Coder, Reviewer and Validator agents call Claude on AWS Bedrock, repair failed patches, and create a human-approval request. Several stages are not yet connected end to end: jobs start from a free-text prompt against a configured project rather than from scanner findings, the sandbox step is skipped unless a sandbox is configured and does not yet receive the patch, and approval records a decision without opening a pull request. Many capabilities described below are built and tested as libraries but not yet invoked by the running service. [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) records the verified status of each capability.
 

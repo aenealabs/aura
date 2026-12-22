@@ -2,11 +2,11 @@
  * Vitest setup file
  */
 
-import { beforeAll, afterAll, afterEach } from 'vitest';
+import { afterEach } from 'vitest';
 
 // Mock fetch for tests that don't use MSW
-if (typeof global.fetch === 'undefined') {
-  global.fetch = async () => {
+if (typeof globalThis.fetch === 'undefined') {
+  globalThis.fetch = async () => {
     throw new Error('fetch is not mocked');
   };
 }

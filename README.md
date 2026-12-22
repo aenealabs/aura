@@ -10,7 +10,7 @@ The workflow starts with a written description of a problem in a sample project.
 
 ## Platform view
 
-I recorded this walkthrough using the React frontend with sample data. It shows the review experience, including screens for features that are still in development.
+I recorded this walkthrough using the React frontend with sample data. It shows the review experience and built-in features.
 
 <p align="center">
   <a href="assets/media/aura-demo.mp4"><img src="assets/media/aura-highlights.webp" alt="Aura demo with sample data showing a proposed patch, the approval screen, agent activity, and the AI Trust Center" width="800"></a>

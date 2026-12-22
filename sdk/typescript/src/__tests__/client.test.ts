@@ -1,5 +1,11 @@
 /**
  * Tests for AuraClient
+ *
+ * Runs in the node environment: msw 3's node interceptor patches Node's
+ * global fetch, not happy-dom's window.fetch, so under happy-dom every
+ * request bypasses the mock server. These tests need no DOM.
+ *
+ * @vitest-environment node
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';

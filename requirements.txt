@@ -24,8 +24,8 @@ tree-sitter>=0.25.2,<0.26   # 0.26 dropped the `parser.timeout_micros` setter th
 # Graph Database and Vector Store Dependencies
 gremlinpython>=3.8.2  # For Amazon Neptune connectivity
 opensearch-py>=3.2.0  # For OpenSearch vector store
-cachetools>=7.2.1     # TTLCache for query/embedding caches (opensearch_vector_service, titan_embedding_service, semantic_guardrails)
-requests>=2.34.1      # HTTP client (used by PyGithub, cfn-lint, ad-hoc HTTP calls)
+cachetools>=7.2.4     # TTLCache for query/embedding caches (opensearch_vector_service, titan_embedding_service, semantic_guardrails)
+requests>=2.34.2      # HTTP client (used by PyGithub, cfn-lint, ad-hoc HTTP calls)
 tenacity>=9.2.1       # Retry decorators (used by bedrock_llm_service, diagrams/diagram_model_router)
 GitPython>=3.1.61     # For Git metadata extraction in filesystem indexer
 PyGithub>=2.10.0       # For GitHub API integration (PR creation, branch management)
@@ -34,10 +34,10 @@ cryptography>=50.0.1  # For RSA key support in PyJWT (GitHub App auth)
 defusedxml>=0.7.1    # For secure XML parsing (prevents XXE attacks) in SAML/Qualys
 
 # API Framework Dependencies
-fastapi>=0.141.1      # For REST API endpoints
+fastapi>=0.162.0      # For REST API endpoints
 uvicorn>=0.54.0       # ASGI server for FastAPI
 httpx>=0.28.1         # HTTP client for testing
-pydantic>=2.13.5      # Data validation. No upper bound. The moto[all]->cfn-lint->aws-sam-translator chain that previously capped this below 2.13 no longer exists: cfn-lint 1.56+ dropped its aws-sam-translator dependency, so aws-sam-translator is not in the install set and nothing there constrains pydantic's ceiling (verified 2026-09-19 against cfn-lint 1.57.0 and moto 5.2.3). If a clean-install resolver failure ever points back at pydantic, re-check that chain before widening anything else.
+pydantic>=2.14.1      # Data validation. No upper bound. The moto[all]->cfn-lint->aws-sam-translator chain that previously capped this below 2.13 no longer exists: cfn-lint 1.56+ dropped its aws-sam-translator dependency, so aws-sam-translator is not in the install set and nothing there constrains pydantic's ceiling (verified 2026-09-19 against cfn-lint 1.57.0 and moto 5.2.3). If a clean-install resolver failure ever points back at pydantic, re-check that chain before widening anything else.
 python-multipart>=0.0.32  # Required for FastAPI form data (fixes deprecation warning)
 
 # Async HTTP Client (Enterprise Integrations)

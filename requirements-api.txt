@@ -16,8 +16,8 @@ botocore>=1.43.103
 # Graph Database and Vector Store
 gremlinpython>=3.8.2         # Amazon Neptune connectivity
 opensearch-py>=3.2.0         # OpenSearch vector store
-cachetools>=7.2.1            # TTLCache for vector/embedding caches
-requests>=2.34.1             # HTTP client (used by PyGithub, ad-hoc HTTP)
+cachetools>=7.2.4            # TTLCache for vector/embedding caches
+requests>=2.34.2             # HTTP client (used by PyGithub, ad-hoc HTTP)
 
 # Git Integration
 GitPython>=3.1.61            # Git metadata extraction
@@ -28,10 +28,10 @@ PyJWT[crypto]>=2.15.0         # JWT validation (GitHub App auth + Cognito JWKS)
 cryptography>=50.0.1         # RSA key support
 
 # API Framework
-fastapi>=0.141.1             # REST API
+fastapi>=0.162.0             # REST API
 uvicorn>=0.54.0              # ASGI server
 httpx>=0.28.1                # HTTP client
-pydantic>=2.13.5             # Data validation
+pydantic>=2.14.1             # Data validation
 email-validator>=2.3.0       # Email validation for Pydantic
 python-multipart>=0.0.32     # Form data support
 
@@ -57,7 +57,7 @@ PyYAML>=6.0.2
 # google packages are optional — GeminiLLMService falls back to mock
 # mode when absent.
 openai>=3.32.0
-google-genai>=2.25.0 ; python_version >= "3.10"
+google-genai>=2.33.0 ; python_version >= "3.10"
 google-cloud-aiplatform>=2.5.0 ; python_version >= "3.10"
 
 # Calibration / Explainability (ADR-068)

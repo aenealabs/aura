@@ -31,6 +31,40 @@ import pytest
 from botocore.httpsession import URLLib3Session
 from moto import mock_aws
 
+
+def _patch_pytest_forked_serializer() -> None:
+    """Make pytest-forked's report serializer compatible with pytest >= 9.2.
+
+    pytest 9.2 stores a report's node id as a structured ``_id`` (``NodeId``)
+    attribute and exposes ``nodeid`` as a property, so ``nodeid`` is no longer
+    in ``report.__dict__``. pytest-forked 1.7.5 serializes ``__dict__`` with
+    ``marshal``, which cannot encode ``NodeId``. Every forked child then raises
+    ``ValueError: unmarshallable object`` and the test reports as
+    "EXITED with status 3". The wire-format conversion below mirrors pytest's
+    own ``_report_to_json``. On pytest < 9.2 there is no ``_id`` key and the
+    wrapper is a no-op.
+    """
+    try:
+        import pytest_forked
+    except ImportError:
+        return
+
+    original = pytest_forked.serialize_report
+    if getattr(original, "_aura_nodeid_patch", False):
+        return
+
+    def serialize_report(rep):  # type: ignore[no-untyped-def]
+        data = original(rep)
+        if "_id" in data:
+            data["nodeid"] = str(data.pop("_id"))
+        return data
+
+    serialize_report._aura_nodeid_patch = True  # type: ignore[attr-defined]
+    pytest_forked.serialize_report = serialize_report
+
+
+_patch_pytest_forked_serializer()
+
 # Lazy import to avoid importing torch at collection time
 # The src.services module imports titan services which pulls in torch
 # This causes forked tests to fail on macOS due to Objective-C fork safety

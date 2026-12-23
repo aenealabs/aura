@@ -27,7 +27,7 @@ import {
   isValidApiKey,
   isValidJwt,
 } from '../utils';
-import type { Finding, Severity } from '../types';
+import type { Finding } from '../types';
 
 describe('Severity Utilities', () => {
   describe('compareSeverity', () => {

@@ -20,7 +20,7 @@ botocore>=1.43.123
 
 # Configuration and utilities
 pyyaml>=6.0.3
-python-dotenv>=1.0.0
+python-dotenv>=1.2.4
 pydantic>=2.14.1
 pydantic-settings>=2.1.0
 

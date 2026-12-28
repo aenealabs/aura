@@ -28,7 +28,7 @@
     "pptxgenjs": "^4.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-grid-layout": "^2.3.0",
+    "react-grid-layout": "^3.1.0",
     "react-router-dom": "^7.18.8",
     "recharts": "^3.11.3"
   },
